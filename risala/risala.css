@@ -1,0 +1,58 @@
+/* L-alwan */
+body { --khelfiya:#ffd9e2; --ktaba:#4a0f2e; --wardi:#c4154e; --byed:#fff;
+  margin:0; min-height:100vh; display:grid; place-items:center; text-align:center;
+  background:var(--khelfiya); color:var(--ktaba); font-family:Pacifico,cursive; }
+body:has(#dark:checked) { --khelfiya:#2b0a1c; --ktaba:#ffd9e2; --wardi:#ff5c8a; --byed:#4a1a34; }
+.mode { position:fixed; top:12px; right:12px; }
+
+/* Kol so2al mkhbbi, kayban ghir li radio dyalo m-checked */
+input[name=s], section { display:none; }
+input[name=s]:checked + section { display:block; animation:ban .6s; }
+@keyframes ban { from { transform:scale(0); } }
+
+section { box-sizing:border-box; width:90vw; max-width:420px; padding:24px;
+  background:var(--byed); border:4px double var(--wardi); border-radius:32px; }
+.qelb { color:var(--wardi); }
+.btn { display:inline-block; padding:10px 34px; border:2px solid var(--wardi);
+  border-radius:50px; cursor:pointer; background:var(--byed); }
+.ah { background:var(--wardi); color:var(--byed); }
+
+/* L-ghlaf kayt7errek */
+.ghlaf { display:block; font-size:110px; cursor:pointer;
+  animation:t7errek 1.2s ease-in-out infinite alternate; }
+@keyframes t7errek { from { transform:rotate(-8deg); } to { transform:translateY(-24px) rotate(8deg); } }
+
+/* "La" kathreb: l-mnt9a fiha joj nsas, w "La" kathreb l n-nss l-akhor */
+.mnt9a { position:relative; display:flex; height:130px; }
+.nss { flex:1; }
+.la { position:absolute; top:35px; left:40%; pointer-events:none; transition:left .4s, top .4s; }
+.mnt9a:has(.lisar:hover) .la { left:70%; top:70px; }
+.mnt9a:has(.limen:hover) .la { left:5%; top:5px; }
+
+/* L-klam li kayban fach t7awel tbrek 3la "La" */
+.kedba { min-height:40px; color:var(--wardi); }
+section:has(.lisar:hover) .kedba::after { content:"Mab9aych tkedbi 😏"; }
+section:has(.limen:hover) .kedba::after { content:"Wach mn niytek? 🤨"; }
+
+/* L-qelb kaynbed */
+.qelb { animation:nbed 1s infinite; }
+@keyframes nbed { 0%,40%,100% { transform:scale(1); } 20% { transform:scale(1.2); } }
+
+/* Qloub li kaytl3o f l-khelfiya */
+.qloub { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.qloub span { position:absolute; top:100%; color:var(--wardi); opacity:.4;
+  font-size:2rem; animation:tle3 7s linear infinite; }
+@keyframes tle3 { to { transform:translateY(-115vh); } }
+
+/* Qelb jdid: rasm SVG b joj alwan w lam3a */
+.qelb { width:1.3em; height:1.2em; margin:10px auto; color:transparent; line-height:1.2em; overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23ff8fb1'/%3E%3Cstop offset='1' stop-color='%23c4003f'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M16 29C6 21 1 16 1 9.5 1 4.8 4.5 1 9 1c3 0 5.500 1.700 7 4.200C17.500 2.700 20 1 23 1c4.500 0 8 3.800 8 8.500C31 16 26 21 16 29z'/%3E%3Cellipse cx='9' cy='8' rx='4' ry='2.500' transform='rotate(-35 9 8)' fill='white' opacity='.55'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 6px 10px #c4154e80); }
+
+/* Boutona dyal rjou3 */
+.rje3 { display:inline-block; margin-top:8px; font-size:.9rem; cursor:pointer; text-decoration:underline; }
+
+/* PC w téléphone */
+body { min-height:100dvh; padding:64px 0 16px; box-sizing:border-box; }
+section { width:min(92vw,520px); padding:clamp(16px,5vw,40px); }
+h2 { font-size:clamp(1.2rem,5vw,1.8rem); }
